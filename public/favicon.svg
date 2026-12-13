@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60B3F7"/>
+      <stop offset="100%" stop-color="#2E82D6"/>
+    </linearGradient>
+    <linearGradient id="wingTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F2E8D5"/>
+    </linearGradient>
+    <linearGradient id="wingFold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DFCDAE"/>
+      <stop offset="100%" stop-color="#C8B18B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sky)"/>
+  <!-- subtle dashed flight path -->
+  <path d="M56 392 Q 168 356, 214 294" fill="none" stroke="#FFFDF8" stroke-width="14" stroke-linecap="round" stroke-dasharray="18 22" opacity="0.65"/>
+  <!-- soft cloud -->
+  <circle cx="116" cy="140" r="34" fill="#FFFFFF" opacity="0.22"/>
+  <circle cx="152" cy="134" r="42" fill="#FFFFFF" opacity="0.22"/>
+  <circle cx="188" cy="144" r="28" fill="#FFFFFF" opacity="0.22"/>
+  <!-- sunny badge dot -->
+  <circle cx="404" cy="112" r="34" fill="#FFA94D"/>
+  <!-- paper plane shadow -->
+  <polygon points="104,242 426,144 268,386 226,288" fill="#1C5B9E" opacity="0.24" transform="translate(8,18)"/>
+  <!-- left/upper wing -->
+  <polygon points="88,228 424,132 222,272" fill="url(#wingTop)"/>
+  <!-- inner fold / fuselage -->
+  <polygon points="222,272 424,132 252,312 222,368" fill="url(#wingFold)"/>
+  <!-- bottom shadow fold -->
+  <polygon points="222,368 252,312 292,334" fill="#B2966D"/>
+  <!-- right wing -->
+  <polygon points="252,312 424,132 346,386" fill="#FFF8EC"/>
+  <!-- subtle crease accent -->
+  <polyline points="88,228 424,132 346,386" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" opacity="0.8"/>
+</svg>

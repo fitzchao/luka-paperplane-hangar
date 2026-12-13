@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'SF Pro Rounded', system-ui, -apple-system, sans-serif;
+    background-color: #fbf7ee;
+    color: #24303c;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  /* Warm recycled craft-paper grain background */
+  .bg-craft-paper {
+    background-color: #fbf7ee;
+    background-image:
+      radial-gradient(rgba(182, 152, 110, 0.14) 1px, transparent 0),
+      radial-gradient(rgba(53, 140, 224, 0.06) 1px, transparent 0);
+    background-size: 26px 26px;
+    background-position: 0 0, 13px 13px;
+  }
+
+  /* Subtle cutting-mat / runway blueprint grid for 3D & diagram studio */
+  .bg-studio-mat {
+    background-color: #f4efe3;
+    background-image:
+      linear-gradient(to right, rgba(164, 145, 115, 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(164, 145, 115, 0.14) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* Sky-runway header gradient */
+  .bg-hangar-sky {
+    background: linear-gradient(135deg, #e7f4ff 0%, #f5f9ff 52%, #fff6e6 100%);
+  }
+}
+
+@layer components {
+  .craft-card {
+    @apply bg-paper-50 border-2 border-paper-300/90 rounded-3xl shadow-craft transition-all duration-200;
+  }
+
+  .craft-card-hover {
+    @apply hover:-translate-y-1 hover:shadow-craft-lg hover:border-skycraft-400/70;
+  }
+
+  .tactile-btn {
+    @apply inline-flex items-center justify-center gap-2 font-bold rounded-2xl transition-all duration-150 active:translate-y-[3px] select-none;
+  }
+
+  .tactile-btn-sky {
+    @apply tactile-btn bg-skycraft-500 text-white shadow-tactile-sky hover:bg-skycraft-600 active:shadow-none;
+  }
+
+  .tactile-btn-sunny {
+    @apply tactile-btn bg-sunny-500 text-white shadow-tactile-sunny hover:bg-sunny-600 active:shadow-none;
+  }
+
+  .tactile-btn-meadow {
+    @apply tactile-btn bg-meadow-500 text-white shadow-tactile-meadow hover:bg-meadow-600 active:shadow-none;
+  }
+
+  .tactile-btn-paper {
+    @apply tactile-btn bg-paper-50 text-ink-900 border-2 border-paper-300 shadow-tactile hover:bg-paper-200/70 active:shadow-none;
+  }
+
+  /* Boarding-pass dashed divider */
+  .boarding-divider {
+    background-image: linear-gradient(to right, #d4c2a3 55%, rgba(255, 255, 255, 0) 0%);
+    background-position: bottom;
+    background-size: 14px 2px;
+    background-repeat: repeat-x;
+  }
+
+  /* Stamp badge look */
+  .pilot-stamp {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border-2 border-dashed font-extrabold tracking-wide;
+    transform: rotate(-3deg);
+  }
+}
+
+/* Custom scrollbar for iPad / desktop */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 160, 128, 0.45);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 130, 98, 0.65);
+}
+
+/* Fold diagram gentle animations */
+@keyframes pulseArrow {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.65;
+  }
+}
+
+.animate-fold-arrow {
+  animation: pulseArrow 1.8s ease-in-out infinite;
+}
+
+@keyframes floatPlane {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+.animate-float-plane {
+  animation: floatPlane 3.4s ease-in-out infinite;
+}
